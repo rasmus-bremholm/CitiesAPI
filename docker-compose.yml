@@ -1,0 +1,8 @@
+services:
+    cities-api:
+        build: .
+        restart: always
+        ports:
+            - "5050:8080"
+        volumes:
+            - ./Data:/app/Data
