@@ -6,6 +6,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data Source=Data/cities.db"));
 
 builder.Services.AddControllers();
+
+builder.Services.AddCors(options =>
+{
+   options.AddDefaultPolicy(policy =>
+   {
+      policy.AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+   });
+});
+
 builder.Services.AddHostedService<CitiesResetService>();
 var app = builder.Build();
 
