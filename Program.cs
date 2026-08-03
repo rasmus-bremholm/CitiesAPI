@@ -24,7 +24,7 @@ using (var scope = app.Services.CreateScope())
 {
    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
 }
-
+app.UseCors();
 app.MapControllers();
 
 app.Run();
