@@ -17,14 +17,20 @@ builder.Services.AddCors(options =>
    });
 });
 
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 builder.Services.AddHostedService<CitiesResetService>();
 var app = builder.Build();
+
 
 using (var scope = app.Services.CreateScope())
 {
    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
 }
 app.UseCors();
+app.UseSwagger();
+app.UseSwaggerUI();
+
 app.MapControllers();
 
 app.Run();
