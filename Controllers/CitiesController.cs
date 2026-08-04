@@ -48,10 +48,7 @@ public class CitiesController: ControllerBase
    [HttpPost]
    public async Task<ActionResult<City>> AddCity(City city)
    {
-      if(await _context.Cities.FindAsync(city.Id) != null)
-      {
-         return BadRequest(new {error= $"City with ID {city.Id} already exists"});
-      }
+      city.Id = 0;
       try
       {
          _context.Cities.Add(city);
@@ -89,11 +86,6 @@ public class CitiesController: ControllerBase
    [HttpPut("{id}")]
    public async Task<ActionResult<City>> UpdateCity(int id, City city)
    {
-      if(id != city.Id)
-      {
-         return BadRequest(new {error = "Id error"});
-      }
-
       var existingCity = await _context.Cities.FindAsync(id);
       if(existingCity == null)
       {
