@@ -104,4 +104,27 @@ public class CitiesController: ControllerBase
          return BadRequest(new {error = ex.Message});
       }
    }
+
+   [HttpPatch("{id}")]
+   public async Task<ActionResult<City>> PatchCity(int id, CityPatchDto patch)
+   {
+      var existingCity = await _context.Cities.FindAsync(id);
+      if(existingCity == null)
+      {
+         return NotFound();
+      }
+
+      if(patch.Name is not null) existingCity.Name = patch.Name;
+      if(patch.Population is not null) existingCity.Population = patch.Population.Value;
+
+      try
+      {
+         await _context.SaveChangesAsync();
+         return Ok(existingCity);
+      }
+      catch (Exception ex)
+      {
+         return BadRequest(new {error = ex.Message});
+      }
+   }
 }
