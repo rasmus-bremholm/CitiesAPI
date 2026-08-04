@@ -70,3 +70,5 @@ Feel free to try these endpoints in Postman etc before you use it in your app.
         "population": 1337
     }
 ]`
+
+UPDATE: Swagger Documentation is now avalible at the /swagger endpoint. 
