@@ -26,7 +26,9 @@ So no information gets lost even if a student choses to delete the entire list o
 ## Endpoints
 
 Below is a list of the different endpoints and their expected data and what they return.
-This section acts as an alternative to a proper API Documentation in Swagger. (proper API documentation is coming, soon)
+The server is only reachable through the Tetiko Hisingen network and is currently avalible on the following URL's:
+- `http://cities.tetiko/api/cities` API
+- `http://docs.cities.tetiko/` Documentation (swagger)
 
 Feel free to try these endpoints in Postman etc before you use it in your app.
 
@@ -71,4 +73,3 @@ Feel free to try these endpoints in Postman etc before you use it in your app.
     }
 ]`
 
-UPDATE: Swagger Documentation is now avalible at the /swagger endpoint. 
